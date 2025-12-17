@@ -1,0 +1,94 @@
+
+INICIO
+
+    Cambiar color de consola a fondo lila
+
+    // Inicializar cronograma automático 8x11
+    CREAR matriz CRONOGRAMA[8][11]
+
+    PARA j = 0 HASTA 10
+        CRONOGRAMA[0][j] <- patrón limpieza (1 0 1 0 ...)
+        CRONOGRAMA[1][j] <- patrón recolección (0 1 0 1 ...)
+        CRONOGRAMA[2][j] <- patrón clasificación (1 1 0 0 ...)
+        CRONOGRAMA[3][j] <- traslado (cada 3)
+        CRONOGRAMA[4][j] <- revisión (cada 3 empezando en 1)
+        CRONOGRAMA[5][j] <- separación (dos activos, dos no)
+        CRONOGRAMA[6][j] <- pesaje (columnas 0,5,10)
+        CRONOGRAMA[7][j] <- supervisión (cada 5)
+    FIN PARA
+
+    LISTA elementos VACÍA
+    siguienteID <- 1
+
+    REPETIR
+
+        LIMPIAR pantalla
+        MOSTRAR menú centrado
+        LEER opcion
+
+        SEGÚN opcion HACER
+
+            1: // Agregar elemento
+                Leer nombre
+                Leer descripcion
+                Leer cantidad de características
+                PARA i EN 1..cantidad
+                    Leer nombre de característica
+                    Leer valor
+                    Agregar a lista del elemento
+                FIN PARA
+                Asignar ID
+                Agregar elemento a la lista
+
+            2: // Editar características
+                Leer ID
+                Buscar elemento
+                Si existe:
+                    Leer nombre de característica
+                    Leer valor
+                    Si la característica existe:
+                        modificarla
+                    Sino:
+                        agregarla
+
+            3: // Mostrar todos
+                PARA cada elemento en la lista
+                    MOSTRAR elemento
+                FIN PARA
+
+            4: // Buscar por característica
+                Leer nombre de característica
+                Leer valor
+                PARA cada elemento
+                    PARA cada característica
+                        Si coincide:
+                            mostrar elemento
+
+            5: // Buscar por ID
+                Leer ID
+                Buscar elemento y mostrar si existe
+
+            6: // Agrupar
+                Leer nombre de característica
+                Leer valor
+                Para cada elemento:
+                    Si coincide:
+                        mostrar elemento
+
+            7: // Traslado entre elementos
+                Leer ID origen
+                Leer ID destino
+                Leer cantidad
+                Buscar ambos elementos
+                Obtener cantidadKg de cada uno
+                Ajustar cantidades
+                Guardar cambios
+
+            8: // Ver cronograma
+                Mostrar tabla 8x11 con nombres de actividades
+
+        FIN SEGÚN
+
+    HASTA que opcion = 0
+
+FIN
